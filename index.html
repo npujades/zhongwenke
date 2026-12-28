@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Rain · Chinese to Spanish</title>
+<link rel="stylesheet" href="style.css">
+<script src="landscape.js" defer></script>
+<script src="words.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="cup" viewBox="0 0 24 24"><path fill="#ffbe46" d="M5 3h14v3h4v7h-3v2h-4v2h-2v3h5v3H5v-3h5v-3H8v-2H4v-2H1V6h4z"/><path fill="#ffed87" d="M7 4h3v8H7zm5 0h5v2h-5z"/><path fill="#593962" d="M3 8h2v4H3zm16 0h2v4h-2z"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M1 9h5l6-6v18l-6-6H1z"/><path fill="none" stroke="currentColor" stroke-width="2.5" d="M15 8q4 4 0 8m3-12q8 8 0 16"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M1 9h5l6-6v18l-6-6H1z"/><path stroke="currentColor" stroke-width="2.5" d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M1 4h8v1h2v16H9v-1H1zm22 0h-8v1h-2v16h2v-1h8z"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M11 1h9l-6 9h7L8 24l2-10H3z"/></symbol>
+<symbol id="heart" viewBox="0 0 13 12"><path fill="#fc5676" stroke="#562751" stroke-width=".7" d="M1 2h2V1h2v1h1v1h1V2h1V1h2v1h2v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1Z"/></symbol>
+</svg>
+<header>
+<div class="badge" id="record"><svg><use href="#cup"/></svg>Best <span id="best">0</span></div>
+<div id="stats" class="badge" hidden><span id="lives"></span><span id="score"></span></div>
+<button id="sound" aria-label="Mute sound"><svg><use href="#audio"/></svg></button>
+<button id="help" aria-label="How to play">?</button>
+<button id="pause" aria-label="Pause" hidden>Ⅱ</button>
+</header>
+<main id="home">
+<svg class="mascot" viewBox="0 0 62 41" shape-rendering="crispEdges" aria-label="Smiling rain cloud" role="img">
+<path fill="#3b2759" d="M24 0h13v2h4v3h3v5h6v2h4v4h3v9h-3v3h-4v2H11v-2H7v-3H5v-9h3v-4h4v-2h5V6h3V3h4z"/>
+<path fill="#fffdf0" d="M25 2h11v2h4v3h2v6h3v-1h4v2h4v3h2v7h-3v2h-3v2H12v-2H9v-2H7v-7h3v-3h3v-2h6V7h3V5h3z"/>
+<path fill="#b7dffc" d="M7 20h2v2h3v2h37v-2h3v-3h3v5h-3v2h-3v2H12v-2H9v-2H7z"/>
+<path fill="#412852" d="M21 14h3v5h-3zm17 0h3v5h-3zm-11 4h2v2h4v-2h2v3h-2v1h-4v-1h-2z"/>
+<path fill="#ff99ae" d="M16 19h5v2h-5zm25 0h5v2h-5z"/>
+<path fill="#79ecff" stroke="#392855" stroke-width="1.4" d="M19 33h3v4h-1v2h-3v-4h1zm11 2h3v4h-1v1h-3v-3h1zm12-2h3v4h-1v2h-3v-4h1z"/>
+<path fill="#fff58f" d="M4 2h2v3h3v2H6v3H4V7H1V5h3zm53 4h2v2h2v2h-2v2h-2v-2h-2V8h2z"/>
+</svg>
+<h1>Word <span>Rain</span></h1>
+<p class="tag">Chinese <span>→</span> Spanish</p>
+<div class="menu">
+<button id="start" class="gold"><i></i>Play</button>
+<div class="options">
+<label><svg><use href="#book"/></svg><span id="lessonText">All lessons</span><select id="lesson" aria-label="Lesson"><option value="all">All lessons</option></select></label>
+<label><svg><use href="#bolt"/></svg><span id="speedText">Normal</span><select id="speed" aria-label="Speed"><option>Slow</option><option selected>Normal</option><option>Fast</option></select></label>
+</div>
+</div>
+</main>
+<section id="game" hidden>
+<div id="track"><div id="word" class="panel"><strong lang="zh" id="han"></strong><div id="pin"></div></div></div>
+<div id="answers" lang="es"></div>
+</section>
+<dialog class="panel"><h2></h2><div id="details"></div><div id="actions"></div></dialog>
+</body>
+</html>
